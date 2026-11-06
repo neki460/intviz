@@ -1,8 +1,3 @@
-# Секреты в настройках репозитория Drone:
-#   deploy_host — адрес сервера, deploy_user — пользователь из группы docker,
-#   deploy_key — закрытый SSH-ключ, открытая часть которого лежит на сервере в ~/.ssh/authorized_keys.
-# SSH на сервере слушает порт 441, а не 22.
-# На сервере в каталоге /home/admin/intviz лежит .env; остальные файлы конвейер обновляет сам.
 kind: pipeline
 type: docker
 name: intviz
@@ -23,7 +18,7 @@ steps:
       - cd backend
       - pip install --no-cache-dir -r requirements-dev.txt
       - ruff check .
-      - ruff format --check .
+      - ruff format --check .н
       - pytest
 
   - name: frontend
