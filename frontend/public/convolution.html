@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свёртка изображений — ИнтВиз</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script defer src="/vendor/katex/katex.min.js"></script>
+  <script defer src="/vendor/katex/contrib/auto-render.min.js"></script>
+  <script type="module" src="/js/page.js"></script>
+  <script type="module" src="/js/modules/convolution.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__inner">
+    <a href="/" class="brand"><img src="/favicon.svg" alt="">ИнтВиз</a>
+    <nav class="nav" aria-label="Модули">
+      <a href="/gradient">Градиент</a>
+      <a href="/fourier">Фурье</a>
+      <a href="/convolution" aria-current="page">Свёртка</a>
+      <a href="/matrix">Матрицы</a>
+      <a href="/pca">PCA</a>
+      <a href="/svd">SVD</a>
+      <a href="/graphs">Дейкстра</a>
+      <a href="/logic">Логика</a>
+      <a href="/hash">Хеш</a>
+      <a href="/rsa">RSA</a>
+      <a href="/bits">Биты</a>
+      <a href="/complexity">Асимптотика</a>
+      <a href="/abtest">A/B-тест</a>
+      <a href="/montecarlo">Монте-Карло</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <article class="module">
+    <p class="module__eyebrow">Математический анализ · модуль 3 из 14</p>
+    <h1 class="module__title">Свёртка: как работают фильтры и свёрточные нейросети</h1>
+    <p class="module__subtitle">Ядро 3×3 проходит по каждому пикселю и считает взвешенную сумму соседей. Девять чисел решают, будет картинка размыта, станет резче или превратится в контуры.</p>
+    <div class="workspace">
+      <section class="scene" aria-label="Интерактивная сцена">
+        <div class="canvas-pair">
+          <figure>
+            <canvas id="conv-source" width="256" height="256" role="img" aria-label="Исходное изображение"></canvas>
+            <figcaption>Исходное изображение (оттенки серого)</figcaption>
+          </figure>
+          <figure>
+            <canvas id="conv-result" width="256" height="256" role="img" aria-label="Результат свёртки"></canvas>
+            <figcaption>Результат свёртки</figcaption>
+          </figure>
+        </div>
+        <div class="error" id="conv-error" role="alert" hidden></div>
+        <dl class="metrics" id="metrics"></dl>
+      </section>
+      <aside class="panel" aria-label="Параметры">
+        <div class="formula-card" id="formula"></div>
+        <div>
+          <h3>Изображение</h3>
+          <div class="thumbs" id="conv-samples"></div>
+          <div class="field" style="margin-top: 8px">
+            <label class="upload">
+              <input type="file" accept="image/*" id="conv-upload">
+              <span class="button">Загрузить своё изображение</span>
+            </label>
+            <p class="hint">Изображение переводится в оттенки серого и уменьшается до 256 пикселей.</p>
+            <div class="error" id="conv-upload-error" hidden></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="conv-kernel">Ядро</label>
+          <select id="conv-kernel" class="select">
+            <option value="custom">Своё ядро</option>
+          </select>
+          <p class="hint" id="conv-note"></p>
+        </div>
+        <div>
+          <h3>Веса ядра 3×3</h3>
+          <div class="matrix-input matrix-input--3" id="conv-weights"></div>
+        </div>
+        <div class="field">
+          <label for="conv-divisor">Делитель</label>
+          <input id="conv-divisor" class="input" inputmode="decimal" autocomplete="off" value="1">
+        </div>
+        <div class="field">
+          <label for="conv-post">Обработка</label>
+          <select id="conv-post" class="select">
+            <option value="clip">Обрезать до 0–255</option>
+            <option value="abs">Модуль, затем обрезать</option>
+            <option value="normalize">Растянуть на 0–255</option>
+          </select>
+        </div>
+        <div class="error" id="conv-divisor-error" hidden>Делитель не может быть нулём.</div>
+        <p class="hint">Свёртку выполняет сервер: scipy.ndimage.convolve с отражением на краях.</p>
+      </aside>
+    </div>
+    <div class="texts">
+      <section class="text-block" data-math>
+        <h2>Теория</h2>
+        <p>Полутоновое изображение — это матрица яркостей пикселей от 0 (чёрный) до 255 (белый). <strong>Дискретная свёртка</strong> с ядром $K$ размера 3×3 вычисляет новое значение каждого пикселя как взвешенную сумму его окрестности:</p>
+        <p>$$
+        (I * K)(i, j) = \sum_{m=-1}^{1} \sum_{n=-1}^{1} I(i - m,\, j - n) \, K(m, n).
+        $$</p>
+        <p>Ядро «скользит» по изображению, и в каждой позиции выполняется одна и та же операция. Свойства результата полностью определяются девятью числами ядра:</p>
+        <ul>
+        <li><strong>размытие</strong> — все веса положительны и в сумме дают 1, поэтому пиксель заменяется средним по окрестности;</li>
+        <li><strong>повышение резкости</strong> — центральный вес больше суммы остальных, и разница между пикселем и соседями усиливается;</li>
+        <li><strong>выделение границ</strong> — сумма весов равна 0, поэтому на однотонной области результат нулевой, а на перепаде яркости — большой. Ядро Собеля $\begin{pmatrix} -1 &amp; 0 &amp; 1 \\ -2 &amp; 0 &amp; 2 \\ -1 &amp; 0 &amp; 1 \end{pmatrix}$ — разностное приближение производной по $x$.</li>
+        </ul>
+        <p>Если сумма весов не равна 1, общая яркость меняется; делитель ядра нормирует результат. Значения за пределами диапазона 0–255 обрезаются или берутся по модулю.</p>
+      </section>
+      <div class="texts__side">
+        <section class="text-block text-block--it" data-math>
+          <h2>Где это применяется в IT</h2>
+          <ul>
+          <li><strong>Свёрточные нейросети (CNN).</strong> Распознавание лиц, медицинских снимков и дорожных знаков начинается со свёрточных слоёв. В отличие от этого модуля, ядра там не задаются вручную, а подбираются при обучении; первые слои обычно сами приходят к ядрам, похожим на фильтры Собеля.</li>
+          <li><strong>Фото- и видеоредакторы.</strong> Размытие, резкость, тиснение и выделение контуров в графических редакторах реализованы свёрткой.</li>
+          <li><strong>Компьютерное зрение.</strong> Библиотека OpenCV использует свёртку для поиска границ (детектор Кэнни), шумоподавления и подготовки изображений к распознаванию.</li>
+          </ul>
+        </section>
+        <section class="text-block code-card" data-code="/code/convolution.py" aria-label="Код на Python">
+          <div class="code-card__head">
+            <h2>Код на Python</h2>
+            <button type="button" class="button">Копировать</button>
+          </div>
+          <pre class="code-card__body"><code>Загружаю пример…</code></pre>
+        </section>
+      </div>
+    </div>
+    <nav class="module-pager" aria-label="Соседние модули">
+      <a href="/fourier">← Ряды Фурье и сжатие</a>
+      <a href="/">Все модули</a>
+      <a href="/matrix">Матричные преобразования 4×4 →</a>
+    </nav>
+  </article>
+</main>
+</body>
+</html>

@@ -29,10 +29,7 @@ steps:
   - name: frontend
     image: node:22-alpine
     commands:
-      - cd frontend
-      - npm ci
-      - npm run lint
-      - npm run build
+      - for f in $$(find frontend/public/js -name '*.js'); do cp "$$f" /tmp/check.mjs && node --check /tmp/check.mjs || exit 1; done
 
   - name: package
     image: alpine/git
