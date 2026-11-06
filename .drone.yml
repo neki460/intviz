@@ -18,7 +18,7 @@ steps:
       - cd backend
       - pip install --no-cache-dir -r requirements-dev.txt
       - ruff check .
-      - ruff format --check .н
+      - ruff format --check .
       - pytest
 
   - name: frontend
