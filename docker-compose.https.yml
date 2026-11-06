@@ -1,0 +1,27 @@
+# Публикация на домене с HTTPS. Запуск на сервере:
+#   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+services:
+  web:
+    # Наружу смотрит только Caddy; Nginx доступен ему по внутренней сети.
+    ports: !reset []
+
+  caddy:
+    image: caddy:2.8-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Задайте DOMAIN в файле .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Задайте ACME_EMAIL в файле .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
