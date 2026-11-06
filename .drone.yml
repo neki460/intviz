@@ -1,6 +1,13 @@
+# Секреты в настройках репозитория Drone:
+#   deploy_host — адрес сервера, deploy_user — пользователь из группы docker,
+#   deploy_key — закрытый SSH-ключ, открытая часть которого лежит на сервере в ~/.ssh/authorized_keys.
+# На сервере в каталоге /home/admin/intviz лежит .env; остальные файлы конвейер обновляет сам.
 kind: pipeline
 type: docker
 name: intviz
+
+concurrency:
+  limit: 1
 
 trigger:
   event:
@@ -25,46 +32,34 @@ steps:
       - npm run lint
       - npm run build
 
-  - name: publish-backend
-    image: plugins/docker
+  - name: package
+    image: alpine/git
     depends_on:
       - backend
       - frontend
-    settings:
-      registry: ghcr.io
-      repo: ghcr.io/neki460/intviz-backend
-      context: backend
-      dockerfile: backend/Dockerfile
-      tags:
-        - latest
-        - ${DRONE_COMMIT_SHA:0:8}
-      username:
-        from_secret: registry_username
-      password:
-        from_secret: registry_password
+    commands:
+      - git config --global --add safe.directory '*'
+      - git archive --format=tar.gz -o intviz-release.tar.gz HEAD
     when:
       branch:
         - main
       event:
         - push
 
-  - name: publish-web
-    image: plugins/docker
+  - name: upload
+    image: appleboy/drone-scp
     depends_on:
-      - backend
-      - frontend
+      - package
     settings:
-      registry: ghcr.io
-      repo: ghcr.io/neki460/intviz-web
-      context: .
-      dockerfile: frontend/Dockerfile
-      tags:
-        - latest
-        - ${DRONE_COMMIT_SHA:0:8}
+      host:
+        from_secret: deploy_host
       username:
-        from_secret: registry_username
-      password:
-        from_secret: registry_password
+        from_secret: deploy_user
+      key:
+        from_secret: deploy_key
+      source:
+        - intviz-release.tar.gz
+      target: /home/admin/intviz
     when:
       branch:
         - main
@@ -74,8 +69,7 @@ steps:
   - name: deploy
     image: appleboy/drone-ssh
     depends_on:
-      - publish-backend
-      - publish-web
+      - upload
     settings:
       host:
         from_secret: deploy_host
@@ -83,10 +77,14 @@ steps:
         from_secret: deploy_user
       key:
         from_secret: deploy_key
+      command_timeout: 40m
       script:
-        - cd /opt/intviz
-        - docker compose -f docker-compose.prod.yml pull
-        - docker compose -f docker-compose.prod.yml up -d
+        - set -e
+        - cd /home/admin/intviz
+        - tar -xzf intviz-release.tar.gz
+        - rm -f intviz-release.tar.gz
+        - docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build --remove-orphans --wait --wait-timeout 300
+        - docker compose -f docker-compose.yml -f docker-compose.https.yml ps
         - docker image prune -f
     when:
       branch:
