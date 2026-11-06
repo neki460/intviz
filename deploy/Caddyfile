@@ -11,5 +11,14 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
 	}
-	reverse_proxy web:80
+
+	# Webhook GitHub для Drone CI. Наружу открыт только этот адрес, интерфейс Drone остаётся во внутренней сети.
+	handle /ci/hook {
+		rewrite * /hook
+		reverse_proxy 10.13.13.2:8080
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
 }

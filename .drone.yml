@@ -1,6 +1,7 @@
 # Секреты в настройках репозитория Drone:
 #   deploy_host — адрес сервера, deploy_user — пользователь из группы docker,
 #   deploy_key — закрытый SSH-ключ, открытая часть которого лежит на сервере в ~/.ssh/authorized_keys.
+# SSH на сервере слушает порт 441, а не 22.
 # На сервере в каталоге /home/admin/intviz лежит .env; остальные файлы конвейер обновляет сам.
 kind: pipeline
 type: docker
@@ -59,6 +60,7 @@ steps:
         from_secret: deploy_user
       key:
         from_secret: deploy_key
+      port: 441
       source:
         - intviz-release.tar.gz
       target: /home/admin/intviz
@@ -80,6 +82,7 @@ steps:
         from_secret: deploy_user
       key:
         from_secret: deploy_key
+      port: 441
       command_timeout: 40m
       script:
         - set -e
@@ -87,6 +90,7 @@ steps:
         - tar -xzf intviz-release.tar.gz
         - rm -f intviz-release.tar.gz
         - docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build --remove-orphans --wait --wait-timeout 300
+        - docker compose -f docker-compose.yml -f docker-compose.https.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
         - docker compose -f docker-compose.yml -f docker-compose.https.yml ps
         - docker image prune -f
     when:

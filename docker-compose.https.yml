@@ -15,7 +15,8 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Монтируется каталог, а не файл: после деплоя Caddy перечитывает новый Caddyfile без перезапуска.
+      - ./deploy:/etc/caddy:ro
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
