@@ -13,6 +13,7 @@ trigger:
   event:
     - push
     - pull_request
+    - custom
 
 steps:
   - name: backend
@@ -45,6 +46,7 @@ steps:
         - main
       event:
         - push
+        - custom
 
   - name: upload
     image: appleboy/drone-scp
@@ -65,6 +67,7 @@ steps:
         - main
       event:
         - push
+        - custom
 
   - name: deploy
     image: appleboy/drone-ssh
@@ -91,3 +94,4 @@ steps:
         - main
       event:
         - push
+        - custom

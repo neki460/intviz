@@ -52,8 +52,7 @@ intviz/
 │   └── code/
 ├── deploy/
 │   ├── nginx.conf
-│   ├── Caddyfile
-│   └── docker-compose.prod.yml
+│   └── Caddyfile
 ├── docs/
 ├── docker-compose.yml
 ├── .drone.yml
@@ -126,7 +125,9 @@ cd backend && ruff check . && ruff format --check . && pytest
 cd frontend && npm run lint && npm run build
 ```
 
-Те же проверки выполняет конвейер Drone CI (`.drone.yml`) на каждый push и pull request. При слиянии в `main` конвейер собирает образы, публикует их в GitHub Container Registry и обновляет стенд по SSH. Для этого в Drone задаются секреты `registry_username`, `registry_password`, `deploy_host`, `deploy_user`, `deploy_key`; на сервере в каталоге `/opt/intviz` лежат `docker-compose.prod.yml`, `Caddyfile` и `.env`.
+Те же проверки выполняет конвейер Drone CI (`.drone.yml`) на каждый push и pull request. При push в `main` конвейер упаковывает текущий коммит (`git archive`), копирует архив на сервер в `/home/admin/intviz`, распаковывает его поверх прежних файлов и пересобирает контейнеры командой `docker compose up -d --build`. Шаг развёртывания ждёт, пока сервер пройдёт проверку здоровья; при ошибке конвейер завершается неуспешно. Файл `.env` на сервере конвейер не трогает.
+
+Секреты репозитория в Drone: `deploy_host`, `deploy_user`, `deploy_key`. Пользователь `deploy_user` должен входить в группу `docker`, а открытая часть ключа `deploy_key` — лежать в его `~/.ssh/authorized_keys`.
 
 ## API
 
