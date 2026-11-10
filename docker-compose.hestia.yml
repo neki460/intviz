@@ -1,0 +1,7 @@
+# Публикация за панелью Hestia. Запуск на сервере:
+#   docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build
+services:
+  web:
+    # HTTPS принимает Nginx панели Hestia (шаблон deploy/hestia/intviz.stpl) и проксирует запросы на этот адрес.
+    ports: !override
+      - "127.0.0.1:8081:80"

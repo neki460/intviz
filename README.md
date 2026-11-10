@@ -35,6 +35,7 @@ intviz/
 │   │   └── vendor/katex/
 │   └── Dockerfile
 ├── deploy/
+│   ├── hestia/
 │   ├── nginx.conf
 │   └── Caddyfile
 ├── docs/
@@ -72,14 +73,41 @@ docker compose up --build -d
 
 ## Публикация на домене
 
-На сервере нужны Docker с Compose v2.24 или новее и свободные порты 80 и 443. A-запись домена должна указывать на IP сервера.
+На сервере нужны Docker с Compose v2.24 или новее. A-запись домена должна указывать на IP сервера. Nginx в контейнере `web` ограничивает частоту запросов к API: 20 в секунду с одного адреса, всплески до 40.
+
+### За панелью Hestia
+
+Используется на рабочем сервере и в конвейере Drone CI. HTTPS принимает Nginx панели Hestia, контейнер `web` доступен только на `127.0.0.1:8081`.
+
+```bash
+cp .env.example .env    # DJANGO_SECRET_KEY
+docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build
+```
+
+Шаблон домена лежит в `deploy/hestia/`: он проксирует запросы в контейнер `web`, добавляет заголовки безопасности и передаёт webhook GitHub с адреса `/ci/hook` в Drone CI. Установка шаблона и домена выполняется от root:
+
+```bash
+install -m 644 deploy/hestia/intviz.tpl deploy/hestia/intviz.stpl /usr/local/hestia/data/templates/web/nginx/php-fpm/
+v-add-web-domain <пользователь> <домен> <внешний IP>
+v-change-web-domain-tpl <пользователь> <домен> intviz
+v-add-letsencrypt-domain <пользователь> <домен>
+v-add-web-domain-ssl-force <пользователь> <домен>
+```
+
+Внешний IP указывается явно: без него Hestia назначает домену первый адрес из `v-list-sys-ips`, которым может оказаться адрес VPN или сети Docker. IP существующего домена меняется командой `v-change-web-domain-ip <пользователь> <домен> <внешний IP>`.
+
+После изменения шаблона конфигурация доменов пересобирается командой `v-rebuild-web-domains <пользователь>`.
+
+### Через Caddy
+
+Требуются свободные порты 80 и 443.
 
 ```bash
 cp .env.example .env    # DJANGO_SECRET_KEY, DOMAIN, ACME_EMAIL
 docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
 ```
 
-Снаружи доступен только Caddy (`deploy/Caddyfile`): он получает сертификат Let's Encrypt, перенаправляет HTTP на HTTPS и передаёт запросы в Nginx. Nginx ограничивает частоту запросов к API: 20 в секунду с одного адреса, всплески до 40.
+Снаружи доступен только Caddy (`deploy/Caddyfile`): он получает сертификат Let's Encrypt, перенаправляет HTTP на HTTPS и передаёт запросы в Nginx.
 
 ## Локальная разработка
 
@@ -101,7 +129,7 @@ cd backend && ruff check . && ruff format --check . && pytest
 for f in $(find frontend/public/js -name '*.js'); do cp "$f" /tmp/check.mjs && node --check /tmp/check.mjs; done
 ```
 
-Те же проверки выполняет конвейер Drone CI (`.drone.yml`) на каждый push и pull request. При push в `main` конвейер упаковывает текущий коммит (`git archive`), копирует архив на сервер в `/home/admin/intviz`, распаковывает его поверх прежних файлов и пересобирает контейнеры командой `docker compose up -d --build`. Шаг развёртывания ждёт, пока сервер пройдёт проверку здоровья; при ошибке конвейер завершается неуспешно. Файл `.env` на сервере конвейер не трогает.
+Те же проверки выполняет конвейер Drone CI (`.drone.yml`) на каждый push и pull request. При push в `main` конвейер упаковывает текущий коммит (`git archive`), копирует архив на сервер в `/home/admin/intviz`, распаковывает его поверх прежних файлов и пересобирает контейнеры командой `docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build`. Шаг развёртывания ждёт, пока сервер пройдёт проверку здоровья; при ошибке конвейер завершается неуспешно. Файл `.env` на сервере конвейер не трогает.
 
 Секреты репозитория в Drone: `deploy_host`, `deploy_user`, `deploy_key`. Пользователь `deploy_user` должен входить в группу `docker`, а открытая часть ключа `deploy_key` — лежать в его `~/.ssh/authorized_keys`.
 

@@ -81,9 +81,8 @@ steps:
         - cd /home/admin/intviz
         - tar -xzf intviz-release.tar.gz
         - rm -f intviz-release.tar.gz
-        - docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build --remove-orphans --wait --wait-timeout 300
-        - docker compose -f docker-compose.yml -f docker-compose.https.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
-        - docker compose -f docker-compose.yml -f docker-compose.https.yml ps
+        - docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build --remove-orphans --wait --wait-timeout 300
+        - docker compose -f docker-compose.yml -f docker-compose.hestia.yml ps
         - docker image prune -f
     when:
       branch:
