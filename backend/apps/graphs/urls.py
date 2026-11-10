@@ -1,7 +1,5 @@
 from django.urls import path
 
-from .views import DijkstraView
+from . import views
 
-urlpatterns = [
-    path("dijkstra/", DijkstraView.as_view(), name="graphs-dijkstra"),
-]
+urlpatterns = [path("dijkstra/", views.dijkstra_view, name="graphs-dijkstra")]

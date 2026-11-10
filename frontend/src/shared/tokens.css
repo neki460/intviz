@@ -1,0 +1,27 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #16202b;
+  --muted: #5a6574;
+  --line: #dbe1e8;
+  --line-strong: #c3ccd6;
+  --accent: #1f4e79;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5edf5;
+  --warm: #c25416;
+  --warm-soft: #fbeee4;
+  --good: #2b7a4b;
+  --good-soft: #e3f2e9;
+  --bad: #b3261e;
+  --bad-soft: #fbe7e5;
+  --violet: #6a4c93;
+  --soft: #f7f9fb;
+  --radius: 8px;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}

@@ -1,8 +1,8 @@
 from django.urls import path
 
-from .views import CurvesView, SortsView
+from . import views
 
 urlpatterns = [
-    path("sorts/", SortsView.as_view(), name="complexity-sorts"),
-    path("curves/", CurvesView.as_view(), name="complexity-curves"),
+    path("sorts/", views.sorts, name="complexity-sorts"),
+    path("curves/", views.curves_view, name="complexity-curves"),
 ]

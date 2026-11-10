@@ -2,7 +2,7 @@ import random
 import time
 
 
-def bubble_sort(a):              # O(n²)
+def bubble_sort(a):  # O(n²)
     a = a[:]
     for i in range(len(a)):
         for j in range(len(a) - 1 - i):

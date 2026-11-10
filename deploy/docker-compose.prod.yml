@@ -1,0 +1,47 @@
+# Стенд: готовые образы из реестра, обновляются шагом deploy в Drone CI.
+# Рядом с этим файлом на сервере лежат .env и Caddyfile из каталога deploy/.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  backend:
+    image: ${REGISTRY:-ghcr.io/neki460}/intviz-backend:${TAG:-latest}
+    env_file: .env
+    volumes:
+      - backend-data:/app/data
+    restart: unless-stopped
+    logging: *logging
+
+  web:
+    image: ${REGISTRY:-ghcr.io/neki460}/intviz-web:${TAG:-latest}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+  caddy:
+    image: caddy:2.8-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Задайте DOMAIN в файле .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Задайте ACME_EMAIL в файле .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  backend-data:
+  caddy-data:
+  caddy-config:

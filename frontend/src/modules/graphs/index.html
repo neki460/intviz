@@ -1,0 +1,51 @@
+<section class="page">
+  <p class="module__eyebrow">Модуль 05</p>
+  <h1 class="module__title">Графы и кратчайшие пути</h1>
+  <p class="module__subtitle">
+    Алгоритм Дейкстры каждый раз берёт ближайшую непосещённую вершину и пробует улучшить расстояния
+    до её соседей — это релаксация. Так маршрутизаторы OSPF строят таблицы маршрутов.
+  </p>
+  <div class="workspace">
+    <div class="scene">
+      <div class="scene-stack">
+        <canvas class="scene-canvas" width="720" height="480" aria-label="Граф с весами рёбер"></canvas>
+        <ul class="legend">
+          <li><span class="legend__mark legend__mark--dot" style="color: var(--warm)"></span>текущая вершина</li>
+          <li><span class="legend__mark legend__mark--dot" style="color: var(--accent)"></span>посещённые</li>
+          <li><span class="legend__mark" style="color: var(--good)"></span>успешная релаксация</li>
+          <li><span class="legend__mark" style="color: var(--warm)"></span>кратчайший путь</li>
+        </ul>
+        <p class="scene-caption">Число у вершины — текущая оценка расстояния от источника, ∞ — вершина ещё не достигнута.</p>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Управление</h3>
+      <div class="field">
+        <label class="field__label" for="graphs-preset">Граф</label>
+        <select class="select" id="graphs-preset"></select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field__label" for="graphs-source">Источник</label>
+          <select class="select" id="graphs-source"></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="graphs-target">Цель</label>
+          <select class="select" id="graphs-target"></select>
+        </div>
+      </div>
+      <button type="button" class="button button--primary" data-action="run">Запустить Дейкстру</button>
+      <h3>Результат</h3>
+      <div class="formula-card"><code>d(v) ← min(d(v), d(u) + w(u, v))</code></div>
+      <ol class="step-log" aria-live="polite"></ol>
+      <dl class="facts"></dl>
+      <div class="callout" data-role="callout"></div>
+      <span class="status status--neutral">Ожидание</span>
+    </aside>
+  </div>
+  <div class="texts">
+    <article class="text-block"><h2>Теория</h2></article>
+    <article class="text-block text-block--it"><h2>IT-контекст</h2></article>
+  </div>
+  <nav class="module-pager" aria-label="Переход между модулями"></nav>
+</section>

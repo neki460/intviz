@@ -44,11 +44,15 @@ def adjacency_matrix(nodes: list[str], adjacency: dict) -> list[list]:
     ]
 
 
-def dijkstra(nodes: list[str], edges: list[dict], source: str, directed: bool) -> dict:
+def dijkstra(
+    nodes: list[str], edges: list[dict], source: str, directed: bool, target: str | None = None
+) -> dict:
     if len(set(nodes)) != len(nodes):
         raise ApiError("Имена вершин должны быть уникальными.", code="duplicate_node")
     if source not in nodes:
         raise ApiError("Начальная вершина не найдена в графе.", code="unknown_node")
+    if target is not None and target not in nodes:
+        raise ApiError("Целевая вершина не найдена в графе.", code="unknown_node")
     adjacency = build_adjacency(nodes, edges, directed)
     order = {node: position for position, node in enumerate(nodes)}
 
@@ -111,5 +115,8 @@ def dijkstra(nodes: list[str], edges: list[dict], source: str, directed: bool) -
         "steps": steps,
         "distances": {node: _distance(value) for node, value in distances.items()},
         "paths": paths,
+        "target": target,
+        "path": paths[target] if target is not None else None,
+        "distance": _distance(distances[target]) if target is not None else None,
         "matrix": {"nodes": nodes, "values": adjacency_matrix(nodes, adjacency)},
     }

@@ -1,0 +1,66 @@
+<section class="page">
+  <p class="module__eyebrow">Модуль 03</p>
+  <h1 class="module__title">Свёртка</h1>
+  <p class="module__subtitle">
+    Ядро 3×3 скользит по изображению: каждый новый пиксель — взвешенная сумма девяти соседей.
+    Так работают фильтры в графических редакторах и первые слои свёрточных нейросетей.
+  </p>
+  <div class="workspace">
+    <div class="scene">
+      <div class="scene-stack">
+        <canvas class="scene-canvas" width="720" height="480" aria-label="Исходное изображение и результат свёртки"></canvas>
+        <ul class="legend">
+          <li><span class="legend__mark legend__mark--box" style="color: var(--warm)"></span>окно 3×3 под указателем</li>
+        </ul>
+        <p class="scene-caption" data-role="caption">Наведите указатель на изображение, чтобы увидеть расчёт одного пикселя.</p>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Управление</h3>
+      <div class="field">
+        <label class="field__label" for="conv-sample">Изображение</label>
+        <select class="select" id="conv-sample"></select>
+      </div>
+      <div class="field">
+        <span class="field__label">Ядро K</span>
+        <div class="matrix-input matrix-input--3">
+          <input class="input" type="number" step="0.1" aria-label="k11" />
+          <input class="input" type="number" step="0.1" aria-label="k12" />
+          <input class="input" type="number" step="0.1" aria-label="k13" />
+          <input class="input" type="number" step="0.1" aria-label="k21" />
+          <input class="input" type="number" step="0.1" aria-label="k22" />
+          <input class="input" type="number" step="0.1" aria-label="k23" />
+          <input class="input" type="number" step="0.1" aria-label="k31" />
+          <input class="input" type="number" step="0.1" aria-label="k32" />
+          <input class="input" type="number" step="0.1" aria-label="k33" />
+        </div>
+      </div>
+      <div class="field">
+        <span class="field__label">Ядра</span>
+        <div class="chips" data-role="kernels"></div>
+      </div>
+      <div class="field">
+        <label class="slider-label" for="conv-strength">Сила эффекта <output></output></label>
+        <input class="slider" id="conv-strength" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <div class="field">
+        <span class="field__label">Отрицательные значения</span>
+        <div class="toggles">
+          <button type="button" class="button" data-mode="clip" aria-pressed="true">Обрезать</button>
+          <button type="button" class="button" data-mode="abs" aria-pressed="false">Модуль</button>
+          <button type="button" class="button" data-mode="normalize" aria-pressed="false">Нормировать</button>
+        </div>
+      </div>
+      <h3>Результат</h3>
+      <div class="formula-card"><code>g(x, y) = Σᵢ Σⱼ K(i, j) · f(x − i, y − j)</code></div>
+      <dl class="facts"></dl>
+      <div class="callout" data-role="callout"></div>
+      <span class="status status--neutral">Ожидание</span>
+    </aside>
+  </div>
+  <div class="texts">
+    <article class="text-block"><h2>Теория</h2></article>
+    <article class="text-block text-block--it"><h2>IT-контекст</h2></article>
+  </div>
+  <nav class="module-pager" aria-label="Переход между модулями"></nav>
+</section>

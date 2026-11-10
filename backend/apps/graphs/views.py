@@ -1,32 +1,41 @@
-from rest_framework import serializers
-from rest_framework.response import Response
-from rest_framework.views import APIView
+import re
 
-from apps.core.fields import list_field
+from apps.core.http import api_view, boolean, invalid, number
 
 from .services import dijkstra
 
 MAX_NODES = 30
 MAX_EDGES = 120
-NODE_ID = r"^[A-Za-z0-9_-]{1,12}$"
+NODE_ID = re.compile(r"^[A-Za-z0-9_-]{1,12}$")
 
 
-class EdgeSerializer(serializers.Serializer):
-    source = serializers.RegexField(NODE_ID)
-    target = serializers.RegexField(NODE_ID)
-    weight = serializers.FloatField(min_value=-1000, max_value=1000)
+def node_id(value, field: str) -> str:
+    if not isinstance(value, str) or not NODE_ID.match(value):
+        raise invalid(field, "Имя вершины: 1–12 символов, латиница, цифры, _ и -.")
+    return value
 
 
-class DijkstraSerializer(serializers.Serializer):
-    nodes = list_field(serializers.RegexField(NODE_ID), min_length=1, max_length=MAX_NODES)
-    edges = list_field(EdgeSerializer(), max_length=MAX_EDGES)
-    source = serializers.RegexField(NODE_ID)
-    directed = serializers.BooleanField(default=False)
-
-
-class DijkstraView(APIView):
-    def post(self, request):
-        serializer = DijkstraSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        data = serializer.validated_data
-        return Response(dijkstra(data["nodes"], data["edges"], data["source"], data["directed"]))
+@api_view("POST")
+def dijkstra_view(request, data):
+    nodes = data.get("nodes")
+    if not isinstance(nodes, list) or not 1 <= len(nodes) <= MAX_NODES:
+        raise invalid("nodes", f"Ожидался список из 1–{MAX_NODES} вершин.")
+    nodes = [node_id(node, "nodes") for node in nodes]
+    raw_edges = data.get("edges", [])
+    if not isinstance(raw_edges, list) or len(raw_edges) > MAX_EDGES:
+        raise invalid("edges", f"Ожидался список не более чем из {MAX_EDGES} рёбер.")
+    edges = []
+    for edge in raw_edges:
+        if not isinstance(edge, dict):
+            raise invalid("edges", "Ребро задаётся объектом {source, target, weight}.")
+        edges.append(
+            {
+                "source": node_id(edge.get("source"), "edges"),
+                "target": node_id(edge.get("target"), "edges"),
+                "weight": number(edge, "weight", -1000, 1000),
+            }
+        )
+    source = node_id(data.get("source"), "source")
+    target = data.get("target")
+    target = node_id(target, "target") if target not in (None, "") else None
+    return dijkstra(nodes, edges, source, boolean(data, "directed", False), target)

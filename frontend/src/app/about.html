@@ -1,0 +1,38 @@
+<section class="page">
+  <p class="module__eyebrow">О проекте</p>
+  <h1 class="module__title">ИнтВиз</h1>
+  <p class="module__subtitle">
+    Интерактивный визуализатор математических концепций с IT-контекстом. Каждый модуль показывает
+    одну идею из линейной алгебры, анализа или дискретной математики и объясняет, где она работает
+    в реальных системах.
+  </p>
+  <div class="texts">
+    <article class="text-block">
+      <h2>Команда</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Участник</th><th>Роль</th></tr></thead>
+          <tbody>
+            <tr><td>Тимофеев Никита Андреевич</td><td>DevOps-инженер, руководитель проекта</td></tr>
+            <tr><td>Новиков Михаил Алексеевич</td><td>Fullstack-разработчик</td></tr>
+            <tr><td>Малашенко Михаил Максимович</td><td>Fullstack-разработчик</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+    <article class="text-block text-block--it">
+      <h2>Стек</h2>
+      <ul>
+        <li><strong>Сервер:</strong> Python 3.12, Django 5.2, NumPy, SciPy, SymPy, gunicorn</li>
+        <li><strong>Клиент:</strong> HTML, CSS, JavaScript (Canvas API), сборка Vite</li>
+        <li><strong>Инфраструктура:</strong> Docker Compose, nginx, Caddy (HTTPS), Drone CI, GitHub Container Registry</li>
+      </ul>
+      <h3>Безопасность ввода формул</h3>
+      <p>
+        Формула проверяется по длине (не более 100 символов), алфавиту и белому списку имён, показатель
+        степени ограничен по модулю числом 100, а сам разбор в SymPy идёт в отдельном процессе с
+        таймаутом 1 секунда.
+      </p>
+    </article>
+  </div>
+</section>

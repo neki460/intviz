@@ -1,0 +1,67 @@
+<section class="page">
+  <p class="module__eyebrow">Модуль 02</p>
+  <h1 class="module__title">Градиентный спуск</h1>
+  <p class="module__subtitle">
+    Спуск шагает против градиента: w ← w − η∇f(w). Шаг обучения η решает, дойдёт ли траектория до
+    минимума, будет раскачиваться или улетит в бесконечность.
+  </p>
+  <div class="workspace">
+    <div class="scene">
+      <div class="scene-stack">
+        <canvas class="scene-canvas scene-canvas--click" width="720" height="480" aria-label="Линии уровня функции и траектория спуска"></canvas>
+        <ul class="legend">
+          <li><span class="legend__mark legend__mark--box" style="color: var(--accent)"></span>линии уровня f(x, y)</li>
+          <li><span class="legend__mark" style="color: var(--warm)"></span>траектория спуска</li>
+          <li><span class="legend__mark legend__mark--dot" style="color: var(--good)"></span>старт</li>
+          <li><span class="legend__mark legend__mark--dot" style="color: var(--bad)"></span>финиш</li>
+        </ul>
+        <p class="scene-caption">Щёлкните по графику, чтобы выбрать начальную точку.</p>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Управление</h3>
+      <div class="field">
+        <label class="field__label" for="gradient-function">Функция</label>
+        <select class="select" id="gradient-function"></select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="gradient-formula">Формула f(x, y)</label>
+        <input class="input" id="gradient-formula" type="text" maxlength="100" spellcheck="false" autocomplete="off" />
+        <p class="hint">Переменные x и y. Функции: sin, cos, tan, exp, log, ln, sqrt, abs; константы pi, e; ^ — степень. Пример: x^2 + 3*y^2</p>
+        <div class="formula-preview" aria-live="polite"></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field__label" for="gradient-x0">x₀</label>
+          <input class="input" id="gradient-x0" type="number" step="0.1" value="2.5" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="gradient-y0">y₀</label>
+          <input class="input" id="gradient-y0" type="number" step="0.1" value="-2" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="slider-label" for="gradient-rate">Шаг обучения η <output></output></label>
+        <input class="slider" id="gradient-rate" type="range" min="0" max="100" step="1" value="75" />
+      </div>
+      <div class="field">
+        <label class="slider-label" for="gradient-steps">Число шагов <output></output></label>
+        <input class="slider" id="gradient-steps" type="range" min="1" max="1000" step="1" value="50" />
+      </div>
+      <div class="chips">
+        <button type="button" class="button button--primary" data-action="run">Запустить</button>
+        <button type="button" class="button" data-action="reset">Сброс</button>
+      </div>
+      <h3>Результат</h3>
+      <div class="formula-card"><code data-role="formula">w ← w − η∇f(w)</code></div>
+      <dl class="facts"></dl>
+      <div class="callout" data-role="callout"></div>
+      <span class="status status--neutral">Ожидание</span>
+    </aside>
+  </div>
+  <div class="texts">
+    <article class="text-block"><h2>Теория</h2></article>
+    <article class="text-block text-block--it"><h2>IT-контекст</h2></article>
+  </div>
+  <nav class="module-pager" aria-label="Переход между модулями"></nav>
+</section>

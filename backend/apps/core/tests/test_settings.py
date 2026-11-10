@@ -39,7 +39,7 @@ def test_missing_env_file_is_ignored(tmp_path):
     load_env_file(tmp_path / "absent.env")
 
 
-@pytest.mark.parametrize("path", ["/api/linear/analyze/", "/api/unknown/"])
+@pytest.mark.parametrize("path", ["/api/pca/analyze/", "/api/unknown/"])
 def test_unknown_routes_return_json_404(api, path):
     response = api.post(path, {}, format="json")
     assert response.status_code == 404

@@ -1,7 +1,9 @@
 import random
 
-import networkx as nx
+import numpy as np
 import pytest
+from scipy.sparse.csgraph import csgraph_from_dense
+from scipy.sparse.csgraph import dijkstra as scipy_dijkstra
 
 from apps.core.errors import ApiError
 from apps.graphs.services import dijkstra
@@ -33,16 +35,21 @@ def random_graph(seed: int, directed: bool):
 
 @pytest.mark.parametrize("seed", range(12))
 @pytest.mark.parametrize("directed", [False, True])
-def test_distances_match_networkx(seed, directed):
+def test_distances_match_scipy(seed, directed):
     nodes, edges = random_graph(seed, directed)
-    graph = nx.DiGraph() if directed else nx.Graph()
-    graph.add_nodes_from(nodes)
-    graph.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in edges)
-    expected = nx.single_source_dijkstra_path_length(graph, nodes[0])
+    index = {node: position for position, node in enumerate(nodes)}
+    dense = np.full((len(nodes), len(nodes)), np.inf)
+    for edge in edges:
+        dense[index[edge["source"]], index[edge["target"]]] = edge["weight"]
+        if not directed:
+            dense[index[edge["target"]], index[edge["source"]]] = edge["weight"]
+    graph = csgraph_from_dense(dense, null_value=np.inf)
+    expected = scipy_dijkstra(graph, directed=True, indices=0)
     result = dijkstra(nodes, edges, nodes[0], directed)
     for node in nodes:
-        if node in expected:
-            assert result["distances"][node] == pytest.approx(expected[node])
+        value = expected[index[node]]
+        if np.isfinite(value):
+            assert result["distances"][node] == pytest.approx(value)
         else:
             assert result["distances"][node] is None
             assert result["paths"][node] is None
@@ -133,3 +140,22 @@ def test_endpoint(api):
 def test_endpoint_rejects_invalid_input(api, body):
     response = api.post("/api/graphs/dijkstra/", body, format="json")
     assert response.status_code == 400
+
+
+def test_target_path_and_distance():
+    result = dijkstra(NODES, EDGES, "A", False, target="D")
+    assert result["target"] == "D"
+    assert result["path"] == ["A", "C", "B", "D"]
+    assert result["distance"] == 8.0
+
+
+def test_unknown_target_is_rejected():
+    with pytest.raises(ApiError) as error:
+        dijkstra(NODES, EDGES, "A", False, target="Z")
+    assert error.value.error_code == "unknown_node"
+
+
+def test_endpoint_with_target(api):
+    body = {"nodes": NODES, "edges": EDGES, "source": "A", "target": "E"}
+    response = api.post("/api/graphs/dijkstra/", body, format="json")
+    assert response.json()["path"] == ["A", "C", "B", "D", "E"]

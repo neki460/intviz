@@ -149,3 +149,13 @@ def test_curves_endpoint_accepts_large_n(api):
     )
     assert response.status_code == 200
     assert response.json()["n"][-1] == 10_000_000
+
+
+def test_time_at_billion_operations_per_second():
+    from apps.complexity.services import curves
+
+    result = curves(1000, 10, None, "linear")
+    by_id = {item["id"]: item for item in result["series"]}
+    assert result["n_max"] == 1000
+    assert by_id["n2"]["seconds"] == pytest.approx(1e6 / 1e9)
+    assert by_id["n"]["seconds"] == pytest.approx(1e-6)

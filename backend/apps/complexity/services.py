@@ -8,6 +8,7 @@ import numpy as np
 from apps.core.formulas import parse_formula
 from apps.core.numeric import clean_array
 
+OPERATIONS_PER_SECOND = 1e9
 SIZES = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]
 QUADRATIC_LIMIT = 2000
 
@@ -170,4 +171,12 @@ def curves(n_max: int, points: int, expression: str | None, spacing: str = "log"
                 "log10": clean_array(log10_values(values), 6),
             }
         )
-    return {"n": clean_array(n, 0), "series": series}
+    for item in series:
+        last = item["values"][-1]
+        item["seconds"] = None if last is None else clean_array(last / OPERATIONS_PER_SECOND, 12)
+    return {
+        "n": clean_array(n, 0),
+        "n_max": int(n[-1]),
+        "operations_per_second": OPERATIONS_PER_SECOND,
+        "series": series,
+    }

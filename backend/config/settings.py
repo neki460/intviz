@@ -56,14 +56,9 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "apps.core",
+    "apps.linear",
     "apps.gradient",
     "apps.convolution",
-    "apps.complexity",
-    "apps.graphs",
-    "apps.pca",
-    "apps.abtest",
-    "apps.rsa",
-    "apps.svd",
 ]
 
 MIDDLEWARE = [

@@ -15,6 +15,7 @@ rng = np.random.default_rng(11)
 n, pA, pB = 1000, 0.05, 0.055
 print(z_test(rng.binomial(n, pA), rng.binomial(n, pB), n))
 # мощность: доля значимых результатов из 300 повторов
-hits = sum(z_test(rng.binomial(n, pA), rng.binomial(n, pB), n)[1] < 0.05
-           for _ in range(300))
+hits = sum(
+    z_test(rng.binomial(n, pA), rng.binomial(n, pB), n)[1] < 0.05 for _ in range(300)
+)
 print("мощность ≈", hits / 300)

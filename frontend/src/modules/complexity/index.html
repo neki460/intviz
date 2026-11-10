@@ -1,0 +1,57 @@
+<section class="page">
+  <p class="module__eyebrow">Модуль 04</p>
+  <h1 class="module__title">Рост функций</h1>
+  <p class="module__subtitle">
+    O-нотация описывает, как растёт число операций с ростом входа n. При скорости 10⁹ операций в
+    секунду разница между n log n и n² — это секунды против недель.
+  </p>
+  <div class="workspace">
+    <div class="scene">
+      <div class="scene-stack">
+        <canvas class="scene-canvas" width="720" height="480" aria-label="Графики роста функций в логарифмическом масштабе"></canvas>
+        <ul class="legend">
+          <li><span class="legend__mark" style="color: var(--accent)"></span>n</li>
+          <li><span class="legend__mark" style="color: var(--good)"></span>n log₂ n</li>
+          <li><span class="legend__mark" style="color: var(--warm)"></span>n²</li>
+          <li><span class="legend__mark legend__mark--dash" style="color: var(--violet)"></span>своя функция</li>
+          <li><span class="legend__mark legend__mark--dot" style="color: var(--bad)"></span>сравнения в сортировке</li>
+        </ul>
+        <p class="scene-caption">Обе оси логарифмические: степенные функции выглядят прямыми, наклон равен степени.</p>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Управление</h3>
+      <div class="field">
+        <label class="field__label" for="complexity-sort">Сортировка (замер на сервере)</label>
+        <select class="select" id="complexity-sort"><option value="">Не показывать</option></select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="complexity-formula">Своя функция T(n)</label>
+        <input class="input" id="complexity-formula" type="text" maxlength="100" spellcheck="false" autocomplete="off" placeholder="n*log(n)" />
+        <p class="hint">Переменная n. Функции: log, ln, sqrt, exp, abs; ^ — степень. Примеры: n^3, 2^n, sqrt(n)</p>
+      </div>
+      <div class="field">
+        <label class="slider-label" for="complexity-n">Размер входа n <output></output></label>
+        <input class="slider" id="complexity-n" type="range" min="1" max="7" step="0.1" value="4" />
+      </div>
+      <div class="chips" data-role="examples">
+        <button type="button" class="button" data-expr="log(n)">log n</button>
+        <button type="button" class="button" data-expr="sqrt(n)">√n</button>
+        <button type="button" class="button" data-expr="n*log(n)">n log n</button>
+        <button type="button" class="button" data-expr="n^3">n³</button>
+        <button type="button" class="button" data-expr="2^n">2ⁿ</button>
+        <button type="button" class="button" data-expr="">Очистить</button>
+      </div>
+      <h3>Результат</h3>
+      <div class="formula-card"><code data-role="formula">t = T(n) / 10⁹ оп/с</code></div>
+      <dl class="facts"></dl>
+      <div class="callout" data-role="callout"></div>
+      <span class="status status--neutral">Ожидание</span>
+    </aside>
+  </div>
+  <div class="texts">
+    <article class="text-block"><h2>Теория</h2></article>
+    <article class="text-block text-block--it"><h2>IT-контекст</h2></article>
+  </div>
+  <nav class="module-pager" aria-label="Переход между модулями"></nav>
+</section>

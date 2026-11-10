@@ -1,0 +1,52 @@
+<section class="page">
+  <p class="module__eyebrow">Модуль 01</p>
+  <h1 class="module__title">Линейные преобразования</h1>
+  <p class="module__subtitle">
+    Матрица 2×2 переводит базисные векторы в столбцы матрицы. Определитель показывает, во сколько раз
+    меняется площадь, а собственные векторы — направления, которые остаются на месте.
+  </p>
+  <div class="workspace">
+    <div class="scene">
+      <div class="scene-stack">
+        <canvas class="scene-canvas" width="720" height="480" aria-label="Плоскость до и после преобразования"></canvas>
+        <ul class="legend">
+          <li><span class="legend__mark" style="color: var(--accent)"></span>A·î (первый столбец)</li>
+          <li><span class="legend__mark" style="color: var(--warm)"></span>A·ĵ (второй столбец)</li>
+          <li><span class="legend__mark legend__mark--box" style="color: var(--violet)"></span>образ единичного квадрата</li>
+          <li><span class="legend__mark legend__mark--dash" style="color: var(--good)"></span>собственные направления</li>
+        </ul>
+        <p class="scene-caption">Серая сетка — исходная плоскость, синяя — после преобразования. Буква «F» показывает ориентацию.</p>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Управление</h3>
+      <div class="field">
+        <span class="field__label">Матрица A</span>
+        <div class="matrix-input">
+          <input class="input" type="number" step="0.1" data-cell="0" aria-label="a11" />
+          <input class="input" type="number" step="0.1" data-cell="1" aria-label="a12" />
+          <input class="input" type="number" step="0.1" data-cell="2" aria-label="a21" />
+          <input class="input" type="number" step="0.1" data-cell="3" aria-label="a22" />
+        </div>
+      </div>
+      <div class="field">
+        <span class="field__label">Пресеты</span>
+        <div class="chips" data-role="presets"></div>
+      </div>
+      <div class="field">
+        <label class="slider-label" for="linear-angle">Предварительный поворот θ <output>0°</output></label>
+        <input class="slider" id="linear-angle" type="range" min="-180" max="180" step="1" value="0" />
+      </div>
+      <h3>Результат</h3>
+      <div class="formula-card"><code data-role="formula">A = (1 0; 0 1)</code></div>
+      <dl class="facts"></dl>
+      <div class="callout" data-role="callout"></div>
+      <span class="status status--good">Готово</span>
+    </aside>
+  </div>
+  <div class="texts">
+    <article class="text-block"><h2>Теория</h2></article>
+    <article class="text-block text-block--it"><h2>IT-контекст</h2></article>
+  </div>
+  <nav class="module-pager" aria-label="Переход между модулями"></nav>
+</section>
