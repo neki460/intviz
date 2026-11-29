@@ -79,7 +79,14 @@ steps:
       script:
         - set -e
         - cd /home/admin/intviz
-        - tar -xzf intviz-release.tar.gz
+        - |
+          staging=$(mktemp -d .intviz-public.XXXXXX)
+          trap 'if [ ! -d frontend/public ] && [ -d "$staging/previous" ]; then mv "$staging/previous" frontend/public; fi; rm -rf "$staging"' EXIT
+          tar -xzf intviz-release.tar.gz -C "$staging" frontend/public
+          test -f "$staging/frontend/public/index.html"
+          tar -xzf intviz-release.tar.gz --exclude=frontend/public
+          if [ -d frontend/public ]; then mv frontend/public "$staging/previous"; fi
+          mv "$staging/frontend/public" frontend/public
         - rm -f intviz-release.tar.gz
         - docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build --remove-orphans --wait --wait-timeout 300
         - docker compose -f docker-compose.yml -f docker-compose.hestia.yml ps

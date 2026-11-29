@@ -129,7 +129,7 @@ cd backend && ruff check . && ruff format --check . && pytest
 for f in $(find frontend/public/js -name '*.js'); do cp "$f" /tmp/check.mjs && node --check /tmp/check.mjs; done
 ```
 
-Те же проверки выполняет конвейер Drone CI (`.drone.yml`) на каждый push и pull request. При push в `main` конвейер упаковывает текущий коммит (`git archive`), копирует архив на сервер в `/home/admin/intviz`, распаковывает его поверх прежних файлов и пересобирает контейнеры командой `docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build`. Шаг развёртывания ждёт, пока сервер пройдёт проверку здоровья; при ошибке конвейер завершается неуспешно. Файл `.env` на сервере конвейер не трогает.
+Те же проверки выполняет конвейер Drone CI (`.drone.yml`) на каждый push и pull request. При push в `main` конвейер упаковывает текущий коммит (`git archive`), копирует архив на сервер в `/home/admin/intviz`, обновляет исходники, заменяет каталог `frontend/public` целиком из архива и пересобирает контейнеры командой `docker compose -f docker-compose.yml -f docker-compose.hestia.yml up -d --build`. Шаг развёртывания ждёт, пока сервер пройдёт проверку здоровья; при ошибке конвейер завершается неуспешно. Файл `.env` на сервере конвейер не трогает.
 
 Секреты репозитория в Drone: `deploy_host`, `deploy_user`, `deploy_key`. Пользователь `deploy_user` должен входить в группу `docker`, а открытая часть ключа `deploy_key` — лежать в его `~/.ssh/authorized_keys`.
 

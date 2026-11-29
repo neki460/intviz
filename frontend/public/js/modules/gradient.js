@@ -7,6 +7,7 @@ import { renderContours } from "./gradient-contours.js";
 
 const LOSS = "loss";
 const CUSTOM = "custom";
+const EXPERIMENT = "ravine";
 const LOSS_BOUNDS = [-3.4, 3.4, -2.6, 2.6];
 const CUSTOM_BOUNDS = [-3, 3, -3, 3];
 const THRESHOLD = 1e-4;
@@ -17,7 +18,7 @@ const STATUS = {
   converged: { text: "сошлось", tone: "good" },
   diverged: { text: "расходится", tone: "bad" },
   undefined: { text: "вне области определения", tone: "bad" },
-  max_steps: { text: "медленно", tone: "warm" },
+  max_steps: { text: "лимит итераций", tone: "warm" },
 };
 
 const state = {
@@ -34,6 +35,7 @@ const state = {
 
 const sceneCanvas = $("#gradient-scene");
 const errorElement = $("#gradient-error");
+const exactRate = $("#gradient-exact-rate");
 
 const timer = createTimer(() => {
   const length = state.result?.path.length ?? 0;
@@ -272,6 +274,7 @@ function render() {
   $("#gradient-loss-controls").hidden = !isLoss;
   $("#gradient-preset-controls").hidden = isLoss;
   $("#gradient-formula").hidden = mode !== CUSTOM;
+  $("#gradient-experiment").hidden = mode !== EXPERIMENT;
   $("#gradient-edge").hidden = !isLoss;
   $("#gradient-run").disabled = !result;
   const preset = state.presets.find((item) => item.id === mode);
@@ -312,14 +315,14 @@ const setEpochs = bindSlider($("#gradient-epochs"), (value) => {
   state.settings.steps = value;
   load();
 });
-const setLogRate = bindSlider(
-  $("#gradient-lograte"),
-  (value) => {
-    state.settings.rate = Number((10 ** value).toPrecision(2));
-    load();
-  },
-  (value) => formatNumber(Number((10 ** value).toPrecision(2)), 4),
-);
+exactRate.addEventListener("change", () => {
+  if (!exactRate.reportValidity()) {
+    exactRate.value = String(state.settings.rate);
+    return;
+  }
+  state.settings.rate = exactRate.valueAsNumber;
+  load();
+});
 const setSteps = bindSlider($("#gradient-steps"), (value) => {
   state.settings.steps = value;
   load();
@@ -337,13 +340,24 @@ function choose(id) {
     state.settings = preset
       ? { start: [...preset.start], rate: preset.learning_rate, steps: preset.steps }
       : { start: [-1.5, 2], rate: 0.1, steps: 200 };
-    setLogRate(Math.log10(state.settings.rate));
+    exactRate.value = String(state.settings.rate);
     setSteps(state.settings.steps);
   }
   load();
 }
 
 $("#gradient-function").addEventListener("change", (event) => choose(event.target.value));
+
+document.querySelectorAll("#gradient-experiment [data-rate]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const preset = state.presets.find((item) => item.id === EXPERIMENT);
+    state.settings = { start: [...preset.start], rate: Number(button.dataset.rate), steps: preset.steps };
+    exactRate.value = String(state.settings.rate);
+    setSteps(state.settings.steps);
+    state.pendingRun = false;
+    load();
+  });
+});
 
 bindFormulaInput($("#gradient-formula"), "xy", (parsed) => {
   state.custom = parsed;
@@ -377,7 +391,7 @@ async function init() {
   load();
   try {
     const data = await request("/gradient/presets/");
-    state.presets = data.presets.filter((item) => item.id !== "ravine");
+    state.presets = data.presets;
   } catch (error) {
     showError(errorElement, error);
     return;
