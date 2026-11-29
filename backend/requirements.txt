@@ -4,6 +4,5 @@ django-cors-headers==4.9.0
 numpy==2.5.4
 scipy==1.18.1
 sympy==1.14.0
-networkx==3.7
 pillow==13.0.0
 gunicorn==26.2.0

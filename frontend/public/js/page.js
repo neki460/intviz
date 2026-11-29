@@ -1,4 +1,4 @@
-// Общая логика всех страниц: формулы в тексте, карточка кода с копированием, фильтр каталога.
+// Общая логика всех страниц: формулы в тексте, карточка кода с копированием.
 
 function renderMath() {
   if (!window.renderMathInElement) {
@@ -46,29 +46,5 @@ async function loadCode() {
   });
 }
 
-function bindCatalogFilter() {
-  const filters = document.querySelector("[data-filters]");
-  if (!filters) {
-    return;
-  }
-  const cards = document.querySelectorAll("[data-section]");
-  filters.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (!button) {
-      return;
-    }
-    const section = button.dataset.filter;
-    filters.querySelectorAll("button").forEach((item) => {
-      const active = item === button;
-      item.classList.toggle("button--active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    cards.forEach((card) => {
-      card.hidden = section !== "all" && card.dataset.section !== section;
-    });
-  });
-}
-
 renderMath();
 loadCode();
-bindCatalogFilter();
