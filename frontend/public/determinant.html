@@ -39,13 +39,15 @@
       <section class="scene" aria-label="Интерактивная сцена">
         <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
           <div class="field"><label for="size">Размер матрицы</label><select id="size" class="select"><option value="2">2 × 2</option><option value="3">3 × 3</option></select></div>
+          <div class="field"><label for="determinant-method">Способ расчёта</label><select id="determinant-method" class="select"><option value="diagonals">По диагоналям</option><option value="cofactors">По алгебраическим дополнениям</option></select></div>
+          <div class="field" id="cofactor-row-field" hidden><label for="cofactor-row">Разложить по строке</label><select id="cofactor-row" class="select"><option value="0">Первая</option><option value="1">Вторая</option><option value="2">Третья</option></select></div>
           <button type="button" class="button button--primary" id="next">Следующая диагональ</button>
           <button type="button" class="button" id="reset">Сбросить</button>
           <p class="error" id="error" role="alert" hidden></p>
         </div>
         <div class="scene-stack">
           <div class="editable-determinant">
-          <canvas id="matrix-scene" class="scene-canvas" style="height: 260px" role="img" aria-label="Диагональ определителя"></canvas>
+          <canvas id="matrix-scene" class="scene-canvas" style="height: 260px" role="img" aria-label="Диагональ или выделенный минор"></canvas>
             <div id="matrix-input" class="determinant-fields" role="group" aria-label="Редактируемые элементы матрицы"></div>
           </div>
           <p id="step" class="scene-caption" aria-live="polite"></p>

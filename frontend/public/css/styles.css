@@ -1185,3 +1185,14 @@ select {
 .determinant-fields input::-webkit-inner-spin-button {
   appearance: none;
 }
+
+.determinant-fields .determinant-excluded {
+  color: var(--muted);
+  background: var(--soft);
+}
+
+.determinant-fields .determinant-pivot {
+  color: var(--ink);
+  border: 2px solid var(--warm);
+  background: var(--surface);
+}

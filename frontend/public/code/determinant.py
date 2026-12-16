@@ -30,3 +30,17 @@ def multiply(a, b):
 
 
 print(multiply([[1, 2], [3, 4]], [[2, 0], [1, 3]]))  # [[4, 6], [10, 12]]
+
+
+def determinant_by_expansion(matrix):
+    """Разложение по первой строке через алгебраические дополнения."""
+    if len(matrix) == 1:
+        return matrix[0][0]
+    total = 0
+    for col, value in enumerate(matrix[0]):
+        minor = [row[:col] + row[col + 1 :] for row in matrix[1:]]
+        total += value * (-1) ** col * determinant_by_expansion(minor)
+    return total
+
+
+print(determinant_by_expansion([[2, 1, 3], [0, 4, 1], [1, 2, 2]]))  # 1
