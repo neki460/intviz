@@ -22,7 +22,9 @@
       <a href="/convolution">Свёртка</a>
       <a href="/sequence-limit">Предел последовательности</a>
       <a href="/systems">СЛАУ</a>
-      <a href="/determinant">Определитель</a>
+      <a href="/determinant">Матрицы</a>
+      <a href="/complexity">Рост функций</a>
+      <a href="/graphs">Кратчайшие пути</a>
     </nav>
   </div>
 </header>
@@ -31,22 +33,9 @@
     <p class="module__eyebrow">Линейная алгебра</p>
     <h1 class="module__title">Линейные преобразования: как матрица 2×2 меняет плоскость</h1>
     <p class="module__subtitle">Столбцы матрицы — это образы базисных векторов. Куда переходят две стрелки, туда переходит вся сетка и любое изображение на плоскости. Перетащите концы векторов или выберите готовое преобразование.</p>
-    <div class="workspace">
+    <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
-        <div class="scene-stack">
-          <canvas class="scene-canvas scene-canvas--drag" id="linear-canvas" role="img" aria-label="Плоскость до и после линейного преобразования" style="height: 460px"></canvas>
-          <ul class="legend">
-            <li><i class="legend__mark" style="color: var(--accent)" aria-hidden="true"></i>î′ = A·(1, 0) — первый столбец</li>
-            <li><i class="legend__mark" style="color: var(--good)" aria-hidden="true"></i>ĵ′ = A·(0, 1) — второй столбец</li>
-            <li><i class="legend__mark legend__mark--box" style="color: var(--warm)" aria-hidden="true"></i>образ единичного квадрата</li>
-            <li><i class="legend__mark legend__mark--dash" style="color: var(--violet)" aria-hidden="true"></i>собственные направления</li>
-          </ul>
-          <p class="scene-caption" id="linear-kind">Тип преобразования вычисляется…</p>
-          <div class="error" id="linear-error" role="alert" hidden></div>
-        </div>
-        <dl class="metrics" id="metrics"></dl>
-      </section>
-      <aside class="panel" aria-label="Параметры">
+        <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
         <div class="formula-card" id="formula"></div>
         <div class="field">
           <span class="field__label">Матрица A</span>
@@ -73,7 +62,21 @@
         </div>
         <dl class="facts" id="linear-facts"></dl>
         <p class="hint">Перетащите кружки на концах векторов î′ и ĵ′, чтобы изменить столбцы матрицы. Определитель, собственные значения и тип преобразования считает сервер (NumPy).</p>
-      </aside>
+        </div>
+        <div class="scene-stack">
+          <canvas class="scene-canvas scene-canvas--drag" id="linear-canvas" role="img" aria-label="Плоскость до и после линейного преобразования" style="height: 460px"></canvas>
+          <ul class="legend">
+            <li><i class="legend__mark" style="color: var(--accent)" aria-hidden="true"></i>î′ = A·(1, 0) — первый столбец</li>
+            <li><i class="legend__mark" style="color: var(--good)" aria-hidden="true"></i>ĵ′ = A·(0, 1) — второй столбец</li>
+            <li><i class="legend__mark legend__mark--box" style="color: var(--warm)" aria-hidden="true"></i>образ единичного квадрата</li>
+            <li><i class="legend__mark legend__mark--dash" style="color: var(--violet)" aria-hidden="true"></i>собственные направления</li>
+          </ul>
+          <p class="scene-caption" id="linear-kind">Тип преобразования вычисляется…</p>
+          <div class="error" id="linear-error" role="alert" hidden></div>
+        </div>
+        <dl class="metrics" id="metrics"></dl>
+
+      </section>
     </div>
     <div class="texts">
       <section class="text-block" data-math>

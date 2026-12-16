@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Асимптотика алгоритмов — ИнтВиз</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script defer src="/vendor/katex/katex.min.js"></script>
+  <script defer src="/vendor/katex/contrib/auto-render.min.js"></script>
+  <script type="module" src="/js/page.js"></script>
+  <script type="module" src="/js/modules/complexity.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__inner">
+    <a href="/" class="brand"><img src="/favicon.svg" alt="">ИнтВиз</a>
+    <nav class="nav" aria-label="Модули">
+      <a href="/linear">Линейные преобразования</a>
+      <a href="/gradient">Градиентный спуск</a>
+      <a href="/convolution">Свёртка</a>
+      <a href="/sequence-limit">Предел последовательности</a>
+      <a href="/systems">СЛАУ</a>
+      <a href="/determinant">Матрицы</a>
+      <a href="/complexity" aria-current="page">Рост функций</a>
+      <a href="/graphs">Кратчайшие пути</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <article class="module">
+    <p class="module__eyebrow">Алгоритмы</p>
+    <h1 class="module__title">Рост функций</h1>
+    <p class="module__subtitle">Сколько операций выполнит алгоритм на n элементах и сколько это займёт на процессоре с 10⁹ операций в секунду. Сдвиньте n и посмотрите, какие алгоритмы перестают быть пригодными.</p>
+    <div class="workspace workspace--inline">
+      <section class="scene" aria-label="Интерактивная сцена">
+        <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
+        <div class="formula-card" data-math>
+          $$T(n) \approx f(n) / 10^9\ \text{с}$$
+          $$f \in \{1,\ \log n,\ n,\ n\log n,\ n^2,\ 2^n\}$$
+        </div>
+        <div class="field">
+          <label for="complexity-n" class="slider-label"><span>Размер входа n</span><output for="complexity-n"></output></label>
+          <input id="complexity-n" class="slider" type="range" min="1" max="7" step="0.01" value="3">
+        </div>
+        <div class="chips" id="complexity-presets">
+          <button type="button" class="button" data-lg="1">n = 10</button>
+          <button type="button" class="button button--active" data-lg="3">n = 1 000</button>
+          <button type="button" class="button" data-lg="6">n = 10⁶</button>
+        </div>
+        <div class="field" id="complexity-formula">
+          <label for="complexity-formula-input">Своя функция f(n) =</label>
+          <input id="complexity-formula-input" class="input" maxlength="100" spellcheck="false" autocomplete="off" placeholder="например, n^2/2 или 10*n" value="n^1.5">
+          <div class="formula-preview" aria-live="polite"><span class="hint">Предпросмотр формулы</span></div>
+          <div class="error" role="alert" hidden></div>
+          <p class="hint">Кривая f(n) появится на графике и в таблице. log — натуральный логарифм.</p>
+        </div>
+        <button type="button" class="button button--primary" id="complexity-measure">Замерить на этом компьютере</button>
+        <p class="hint" id="complexity-measurement">Кнопка запускает сортировку пузырьком и встроенную sort() прямо в вашем браузере.</p>
+        </div>
+        <div class="scene-stack">
+          <canvas class="scene-canvas" id="complexity-chart" role="img" aria-label="Рост числа операций в зависимости от n" style="height: 360px"></canvas>
+          <p class="scene-caption">Ось операций логарифмическая: каждое деление в 10 раз больше предыдущего.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Класс</th><th style="text-align: left">Пример</th><th>Операций</th><th>Время при 10⁹ оп/с</th></tr>
+              </thead>
+              <tbody id="complexity-table"></tbody>
+            </table>
+          </div>
+          <div class="error" id="complexity-error" role="alert" hidden></div>
+          <div>
+            <h3 class="hint" style="margin-top: 8px">Число сравнений в сортировках (посчитано на сервере)</h3>
+            <div class="error" id="complexity-sorts-error" role="alert" hidden></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Сортировка</th><th>n = 100</th><th>n = 1 000</th><th>n = 2 000</th><th>n = 10 000</th></tr>
+                </thead>
+                <tbody id="complexity-sorts"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <dl class="metrics" id="metrics"></dl>
+
+      </section>
+    </div>
+    <div class="texts">
+      <section class="text-block" data-math>
+        <h2>Теория</h2>
+        <p>Сложность алгоритма описывает, как растёт число операций при росте размера входных данных $n$. Запись $f(n) = O(g(n))$ означает, что начиная с некоторого $n$ функция $f$ растёт не быстрее, чем $g$, с точностью до постоянного множителя:</p>
+        <p>$$
+        f(n) = O(g(n)) \iff \exists\, C &gt; 0,\ n_0:\ f(n) \le C \cdot g(n) \ \text{для всех}\ n \ge n_0.
+        $$</p>
+        <p>Основные классы роста, от медленного к быстрому:</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Класс</th>
+        <th>Пример</th>
+        <th>При $n = 10^6$</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>$O(1)$</td>
+        <td>поиск ключа в словаре</td>
+        <td>1 операция</td>
+        </tr>
+        <tr>
+        <td>$O(\log n)$</td>
+        <td>бинарный поиск</td>
+        <td>около 20 операций</td>
+        </tr>
+        <tr>
+        <td>$O(n)$</td>
+        <td>линейный поиск</td>
+        <td>$10^6$ операций</td>
+        </tr>
+        <tr>
+        <td>$O(n \log n)$</td>
+        <td>сортировка слиянием</td>
+        <td>около $2 \cdot 10^7$ операций</td>
+        </tr>
+        <tr>
+        <td>$O(n^2)$</td>
+        <td>сортировка пузырьком</td>
+        <td>$10^{12}$ операций</td>
+        </tr>
+        <tr>
+        <td>$O(2^n)$</td>
+        <td>перебор подмножеств</td>
+        <td>больше $10^{300\,000}$ операций</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Время работы оценивается как $T(n) \approx f(n) / 10^9$ секунд для процессора, выполняющего около $10^9$ простых операций в секунду. Постоянные множители и младшие слагаемые в O-нотации отбрасываются: $3n^2 + 100n$ и $n^2/2$ относятся к одному классу $O(n^2)$.</p>
+        <p>На логарифмической шкале степенные функции превращаются в прямые с наклоном, равным показателю степени, а экспонента $2^n$ растёт быстрее любой степени.</p>
+      </section>
+      <div class="texts__side">
+        <section class="text-block text-block--it" data-math>
+          <h2>Где это применяется в IT</h2>
+          <p>Сложность оценивают раньше, чем замеряют время: на код-ревью и на собеседованиях. Новый процессор ускорит программу в 2 раза, а замена алгоритма $O(n^2)$ на $O(n \log n)$ при $n = 10^6$ даёт ускорение примерно в 50 000 раз.</p>
+          <ul>
+          <li><strong>Словари и множества.</strong> Поиск по ключу в <code>dict</code> и <code>set</code> выполняется в среднем за $O(1)$.</li>
+          <li><strong>Сортировка.</strong> <code>list.sort()</code> и <code>sorted()</code> в Python используют Timsort со сложностью $O(n \log n)$.</li>
+          <li><strong>Полный перебор.</strong> Алгоритмы $O(2^n)$ применимы только при $n$ до 30–40; дальше нужны эвристики или динамическое программирование.</li>
+          </ul>
+        </section>
+        <section class="text-block code-card" data-code="/code/complexity.py" aria-label="Код на Python">
+          <div class="code-card__head">
+            <h2>Код на Python</h2>
+            <button type="button" class="button">Копировать</button>
+          </div>
+          <pre class="code-card__body"><code>Загружаю пример…</code></pre>
+        </section>
+      </div>
+    </div>
+    <nav class="module-pager" aria-label="Соседние модули"><a href="/">Все модули</a></nav>
+  </article>
+</main>
+</body>
+</html>

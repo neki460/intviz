@@ -22,7 +22,9 @@
       <a href="/convolution">Свёртка</a>
       <a href="/sequence-limit" aria-current="page">Предел последовательности</a>
       <a href="/systems">СЛАУ</a>
-      <a href="/determinant">Определитель</a>
+      <a href="/determinant">Матрицы</a>
+      <a href="/complexity">Рост функций</a>
+      <a href="/graphs">Кратчайшие пути</a>
     </nav>
   </div>
 </header>
@@ -31,21 +33,9 @@
     <p class="module__eyebrow">Математический анализ</p>
     <h1 class="module__title">Предел последовательности</h1>
     <p class="module__subtitle">По горизонтали — номер n, по вертикали — значение aₙ. Увеличивайте число членов и уменьшайте ε, чтобы увидеть, как далеко нужно продвинуться по последовательности, чтобы точки вошли в окрестность A.</p>
-    <div class="workspace">
+    <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
-        <div class="scene-stack">
-          <canvas id="sequence-scene" class="scene-canvas" style="height: 420px" role="img" aria-label="График членов последовательности, уровня A и границ эпсилон-окрестности"></canvas>
-          <ul class="legend">
-            <li><i class="legend__mark legend__mark--dot" style="color: var(--accent)" aria-hidden="true"></i>члены aₙ</li>
-            <li><i class="legend__mark" style="color: var(--violet)" aria-hidden="true"></i>предполагаемый предел A</li>
-            <li><i class="legend__mark legend__mark--box" style="color: var(--good)" aria-hidden="true"></i>ε-окрестность</li>
-          </ul>
-          <p id="sequence-loading" class="hint" hidden>Вычисляю члены последовательности…</p>
-          <div id="sequence-error" class="error" role="alert" hidden></div>
-        </div>
-        <dl id="sequence-metrics" class="metrics" aria-live="polite"></dl>
-      </section>
-      <aside class="panel" aria-label="Параметры">
+        <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
         <div id="sequence-formula" class="formula-card">aₙ = 2 + 1/n</div>
         <div class="field">
           <label for="sequence-example">Пример</label>
@@ -64,7 +54,20 @@
         <div class="field"><label for="sequence-epsilon" class="slider-label"><span>Радиус ε</span><output></output></label><input id="sequence-epsilon" class="slider" type="range" min="0.01" max="1" step="0.01" value="0.2"></div>
         <div class="field"><label for="sequence-count" class="slider-label"><span>Число членов</span><output></output></label><input id="sequence-count" class="slider" type="range" min="10" max="200" step="1" value="40"></div>
         <p class="hint">График показывает только вычисленные члены. Для доказательства нужно проверить условие для всех n ≥ N.</p>
-      </aside>
+        </div>
+        <div class="scene-stack">
+          <canvas id="sequence-scene" class="scene-canvas" style="height: 420px" role="img" aria-label="График членов последовательности, уровня A и границ эпсилон-окрестности"></canvas>
+          <ul class="legend">
+            <li><i class="legend__mark legend__mark--dot" style="color: var(--accent)" aria-hidden="true"></i>члены aₙ</li>
+            <li><i class="legend__mark" style="color: var(--violet)" aria-hidden="true"></i>предполагаемый предел A</li>
+            <li><i class="legend__mark legend__mark--box" style="color: var(--good)" aria-hidden="true"></i>ε-окрестность</li>
+          </ul>
+          <p id="sequence-loading" class="hint" hidden>Вычисляю члены последовательности…</p>
+          <div id="sequence-error" class="error" role="alert" hidden></div>
+        </div>
+        <dl id="sequence-metrics" class="metrics" aria-live="polite"></dl>
+
+      </section>
     </div>
     <div class="texts">
       <section class="text-block" data-math><h2>Теория</h2><p>Число $A$ называется пределом последовательности, если для любого $\varepsilon &gt; 0$ существует номер $N$, начиная с которого $|a_n-A| &lt; \varepsilon$ при всех $n \ge N$.</p></section>

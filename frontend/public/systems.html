@@ -22,7 +22,9 @@
       <a href="/convolution">Свёртка</a>
       <a href="/sequence-limit">Предел последовательности</a>
       <a href="/systems" aria-current="page">СЛАУ</a>
-      <a href="/determinant">Определитель</a>
+      <a href="/determinant">Матрицы</a>
+      <a href="/complexity">Рост функций</a>
+      <a href="/graphs">Кратчайшие пути</a>
     </nav>
   </div>
 </header>
@@ -31,15 +33,9 @@
     <p class="module__eyebrow">Линейная алгебра</p>
     <h1 class="module__title">Преобразования СЛАУ</h1>
     <p class="module__subtitle">Преобразуйте расширенную матрицу [A | b]. Правая часть меняется вместе с коэффициентами.</p>
-    <div class="workspace">
+    <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
-        <div class="scene-stack">
-          <canvas id="matrix-scene" class="scene-canvas" style="height: 350px" role="img" aria-label="Преобразования СЛАУ"></canvas>
-          <p id="step" class="scene-caption" aria-live="polite"></p>
-        </div>
-        <dl id="metrics" class="metrics"></dl>
-      </section>
-      <aside class="panel" aria-label="Параметры">
+        <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
           <button id="next" type="button" class="button button--primary">Следующий шаг Гаусса</button>
           <div class="field"><label for="operation">Операция со строками</label><select class="select" id="operation"><option value="swap">Поменять строки местами</option><option value="scale">Умножить строку на k</option><option value="add">Прибавить k · другую строку</option></select></div>
           <div class="field"><label for="row">Строка, которую меняем</label><select class="select" id="row"><option value="0">Первая</option><option value="1">Вторая</option></select></div>
@@ -47,7 +43,14 @@
           <button type="button" class="button" id="apply">Применить</button>
           <button type="button" class="button" id="reset">Сбросить</button>
           <p class="error" id="error" role="alert" hidden></p>
-      </aside>
+        </div>
+        <div class="scene-stack">
+          <canvas id="matrix-scene" class="scene-canvas" style="height: 350px" role="img" aria-label="Преобразования СЛАУ"></canvas>
+          <p id="step" class="scene-caption" aria-live="polite"></p>
+        </div>
+        <dl id="metrics" class="metrics"></dl>
+
+      </section>
     </div>
     <div class="texts">
       <section class="text-block"><h2>Теория</h2><p>Обратимые операции над строками сохраняют множество решений. Прибавление строки отменяется вычитанием, а умножение на k ≠ 0 — делением на k. Метод Гаусса последовательно исключает переменные.</p></section>

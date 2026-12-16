@@ -22,7 +22,9 @@
       <a href="/convolution">Свёртка</a>
       <a href="/sequence-limit">Предел последовательности</a>
       <a href="/systems">СЛАУ</a>
-      <a href="/determinant">Определитель</a>
+      <a href="/determinant">Матрицы</a>
+      <a href="/complexity">Рост функций</a>
+      <a href="/graphs">Кратчайшие пути</a>
     </nav>
   </div>
 </header>
@@ -31,22 +33,9 @@
     <p class="module__eyebrow">Математический анализ</p>
     <h1 class="module__title">Градиентный спуск: как обучается нейросеть</h1>
     <p class="module__subtitle">Функция потерь показана линиями уровня. На каждом шаге модель сдвигает параметры против градиента. Щёлкните по полю, чтобы выбрать стартовую точку.</p>
-    <div class="workspace">
+    <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
-        <div class="scene-stack">
-          <canvas class="scene-canvas scene-canvas--click" id="gradient-scene" role="img" aria-label="Линии уровня функции и траектория градиентного спуска" style="height: 420px"></canvas>
-          <canvas class="scene-canvas" id="gradient-loss" role="img" aria-label="Значение функции по итерациям" style="height: 150px"></canvas>
-          <ul class="legend">
-            <li><i class="legend__mark" style="color: var(--warm)" aria-hidden="true"></i>траектория параметров</li>
-            <li><i class="legend__mark" style="color: var(--accent)" aria-hidden="true"></i><span id="gradient-loss-label">потери (лог. шкала)</span></li>
-            <li><i class="legend__mark legend__mark--dot" style="color: var(--ink)" aria-hidden="true"></i>старт: щёлкните по полю</li>
-          </ul>
-          <div class="error" id="gradient-error" role="alert" hidden></div>
-          <p class="hint" id="gradient-loading">Считаю траекторию…</p>
-        </div>
-        <dl class="metrics" id="metrics"></dl>
-      </section>
-      <aside class="panel" aria-label="Параметры">
+        <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
         <div class="formula-card" id="formula"></div>
         <div class="field">
           <label for="gradient-function">Функция</label>
@@ -102,7 +91,21 @@
         <p class="hint" id="gradient-start"></p>
         <dl class="facts" id="gradient-facts" hidden></dl>
         <p class="hint">Траекторию и сетку значений считает сервер: SymPy строит градиент, NumPy выполняет шаги.</p>
-      </aside>
+        </div>
+        <div class="scene-stack">
+          <canvas class="scene-canvas scene-canvas--click" id="gradient-scene" role="img" aria-label="Линии уровня функции и траектория градиентного спуска" style="height: 420px"></canvas>
+          <canvas class="scene-canvas" id="gradient-loss" role="img" aria-label="Значение функции по итерациям" style="height: 150px"></canvas>
+          <ul class="legend">
+            <li><i class="legend__mark" style="color: var(--warm)" aria-hidden="true"></i>траектория параметров</li>
+            <li><i class="legend__mark" style="color: var(--accent)" aria-hidden="true"></i><span id="gradient-loss-label">потери (лог. шкала)</span></li>
+            <li><i class="legend__mark legend__mark--dot" style="color: var(--ink)" aria-hidden="true"></i>старт: щёлкните по полю</li>
+          </ul>
+          <div class="error" id="gradient-error" role="alert" hidden></div>
+          <p class="hint" id="gradient-loading">Считаю траекторию…</p>
+        </div>
+        <dl class="metrics" id="metrics"></dl>
+
+      </section>
     </div>
     <div class="texts">
       <section class="text-block" data-math>

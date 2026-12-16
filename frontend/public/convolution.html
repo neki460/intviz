@@ -22,7 +22,9 @@
       <a href="/convolution" aria-current="page">Свёртка</a>
       <a href="/sequence-limit">Предел последовательности</a>
       <a href="/systems">СЛАУ</a>
-      <a href="/determinant">Определитель</a>
+      <a href="/determinant">Матрицы</a>
+      <a href="/complexity">Рост функций</a>
+      <a href="/graphs">Кратчайшие пути</a>
     </nav>
   </div>
 </header>
@@ -31,22 +33,9 @@
     <p class="module__eyebrow">Математический анализ</p>
     <h1 class="module__title">Свёртка: как работают фильтры и свёрточные нейросети</h1>
     <p class="module__subtitle">Ядро 3×3 проходит по каждому пикселю и считает взвешенную сумму соседей. Девять чисел решают, будет картинка размыта, станет резче или превратится в контуры.</p>
-    <div class="workspace">
+    <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
-        <div class="canvas-pair">
-          <figure>
-            <canvas id="conv-source" width="256" height="256" role="img" aria-label="Исходное изображение"></canvas>
-            <figcaption>Исходное изображение (оттенки серого)</figcaption>
-          </figure>
-          <figure>
-            <canvas id="conv-result" width="256" height="256" role="img" aria-label="Результат свёртки"></canvas>
-            <figcaption>Результат свёртки</figcaption>
-          </figure>
-        </div>
-        <div class="error" id="conv-error" role="alert" hidden></div>
-        <dl class="metrics" id="metrics"></dl>
-      </section>
-      <aside class="panel" aria-label="Параметры">
+        <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
         <div class="formula-card" id="formula"></div>
         <div>
           <h3>Изображение</h3>
@@ -85,7 +74,21 @@
         </div>
         <div class="error" id="conv-divisor-error" hidden>Делитель не может быть нулём.</div>
         <p class="hint">Свёртку выполняет сервер: scipy.ndimage.convolve с отражением на краях.</p>
-      </aside>
+        </div>
+        <div class="canvas-pair">
+          <figure>
+            <canvas id="conv-source" width="256" height="256" role="img" aria-label="Исходное изображение"></canvas>
+            <figcaption>Исходное изображение (оттенки серого)</figcaption>
+          </figure>
+          <figure>
+            <canvas id="conv-result" width="256" height="256" role="img" aria-label="Результат свёртки"></canvas>
+            <figcaption>Результат свёртки</figcaption>
+          </figure>
+        </div>
+        <div class="error" id="conv-error" role="alert" hidden></div>
+        <dl class="metrics" id="metrics"></dl>
+
+      </section>
     </div>
     <div class="texts">
       <section class="text-block" data-math>

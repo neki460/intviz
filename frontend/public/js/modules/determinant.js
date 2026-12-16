@@ -62,6 +62,21 @@ function render() {
     { label: "Сумма показанных слагаемых", value: format(signed.slice(0, step + 1).reduce((a,b) => a+b)) },
     { label: "Определитель", value: step === paths.length - 1 ? format(signed.reduce((a,b) => a+b)) : "После последнего шага" },
   ]);
+  const minor = $("#minor-example");
+  if (matrix.length === 3) {
+    const minors = matrix[0].map((_, column) => {
+      const [[a, b], [c, d]] = matrix.slice(1).map((row) => row.filter((_, j) => j !== column));
+      return a * d - b * c;
+    });
+    const cofactors = minors.map((value, column) => column === 1 ? -value : value);
+    const total = cofactors.reduce((sum, value, column) => sum + matrix[0][column] * value, 0);
+    minor.textContent = "Разложение по первой строке. Миноры M₁₁, M₁₂, M₁₃: " + minors.join(", ") +
+      ". Дополнения C₁₁, C₁₂, C₁₃: " + cofactors.join(", ") + ". det A = " +
+      matrix[0].map((value, column) => value + " × (" + cofactors[column] + ")").join(" + ") + " = " + total + ".";
+  } else {
+    minor.textContent = "Разложение по первой строке: det A = " + matrix[0][0] + " × " + matrix[1][1] +
+      " − " + matrix[0][1] + " × " + matrix[1][0] + ".";
+  }
   $("#next").disabled = step === paths.length - 1;
   redraw();
 }
