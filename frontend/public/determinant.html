@@ -33,19 +33,21 @@
   <article class="module">
     <p class="module__eyebrow">Линейная алгебра</p>
     <h1 class="module__title">Операции с матрицами</h1>
-    <p class="module__subtitle">Рассчитайте определитель по диагоналям или разложением по первой строке. Ниже можно перемножить две матрицы и разобрать любой элемент результата.</p>
+    <p class="module__subtitle">Изменяйте числа прямо на схеме определителя и смотрите, как пересчитывается результат. Ниже можно перемножить две матрицы и разобрать любой элемент результата.</p>
     <h2>Определитель матрицы</h2>
     <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
         <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
           <div class="field"><label for="size">Размер матрицы</label><select id="size" class="select"><option value="2">2 × 2</option><option value="3">3 × 3</option></select></div>
-          <div id="matrix-input" class="matrix-input" aria-label="Элементы матрицы"></div>
           <button type="button" class="button button--primary" id="next">Следующая диагональ</button>
           <button type="button" class="button" id="reset">Сбросить</button>
           <p class="error" id="error" role="alert" hidden></p>
         </div>
         <div class="scene-stack">
-          <canvas id="matrix-scene" class="scene-canvas" style="height: 350px" role="img" aria-label="Определитель матрицы"></canvas>
+          <div class="editable-determinant">
+          <canvas id="matrix-scene" class="scene-canvas" style="height: 260px" role="img" aria-label="Диагональ определителя"></canvas>
+            <div id="matrix-input" class="determinant-fields" role="group" aria-label="Редактируемые элементы матрицы"></div>
+          </div>
           <p id="step" class="scene-caption" aria-live="polite"></p>
         </div>
         <dl id="metrics" class="metrics"></dl>

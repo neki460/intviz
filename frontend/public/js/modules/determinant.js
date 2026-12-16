@@ -38,7 +38,14 @@ const redraw = setupCanvas($("#matrix-scene"), (ctx, w, h) => {
     text(ctx, "Повтор первых двух столбцов", w/2, y + 2 * cell + 56, {align:"center"});
   }
   matrix.forEach((row, i) => {
-    for (let col = 0; col < count; col += 1) {
+    row.forEach((_, j) => {
+      const field = inputs.children[i * n + j];
+      field.style.left = (x + j * cell) + "px";
+      field.style.top = (y + i * cell) + "px";
+      field.style.width = Math.min(64, cell - 8) + "px";
+      field.classList.toggle("determinant-active", path.columns[i] === j);
+    });
+    for (let col = n; col < count; col += 1) {
       const px = x + col * cell;
       const py = y + i * cell;
       const active = path.columns[i] === col;
@@ -84,7 +91,6 @@ function reset() {
   matrix = presets[size.value].map((row) => [...row]);
   step = 0;
   inputs.replaceChildren();
-  inputs.style.gridTemplateColumns = "repeat(" + size.value + ", minmax(0, 1fr))";
   matrix.forEach((row, i) => row.forEach((value, j) => {
     const field = document.createElement("input");
     field.type = "number";
@@ -95,9 +101,8 @@ function reset() {
     field.required = true;
     field.value = value;
     field.setAttribute("aria-label", "Строка " + (i + 1) + ", столбец " + (j + 1));
-    field.addEventListener("change", () => {
+    field.addEventListener("input", () => {
       if (!field.validity.valid) {
-        field.value = matrix[i][j];
         showError(error, "Введите целое число от −99 до 99.");
         return;
       }
@@ -106,6 +111,7 @@ function reset() {
       step = 0;
       render();
     });
+    field.addEventListener("blur", () => { if (!field.validity.valid) field.value = matrix[i][j]; });
     inputs.append(field);
   }));
   showError(error, null);

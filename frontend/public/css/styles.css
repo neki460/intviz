@@ -1125,3 +1125,63 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.editable-system {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 16px;
+}
+
+.editable-system table {
+  width: min(100%, 350px);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 8px;
+}
+
+.editable-system th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.editable-system .input {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.editable-system :is(th, td):last-child {
+  border-left: 1px solid var(--line-strong, #c3ccd6);
+  padding-left: 8px;
+}
+
+.system-row-active .input,
+.determinant-fields .determinant-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.editable-determinant {
+  position: relative;
+}
+
+.determinant-fields {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.determinant-fields .input {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  padding: 3px;
+  min-height: 32px;
+  text-align: center;
+  appearance: textfield;
+}
+
+.determinant-fields input::-webkit-inner-spin-button {
+  appearance: none;
+}

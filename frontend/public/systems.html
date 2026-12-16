@@ -32,7 +32,7 @@
   <article class="module">
     <p class="module__eyebrow">Линейная алгебра</p>
     <h1 class="module__title">Преобразования СЛАУ</h1>
-    <p class="module__subtitle">Преобразуйте расширенную матрицу [A | b]. Правая часть меняется вместе с коэффициентами.</p>
+    <p class="module__subtitle">Меняйте числа прямо в расширенной матрице или преобразуйте строки. Последний столбец содержит правые части уравнений.</p>
     <div class="workspace workspace--inline">
       <section class="scene" aria-label="Интерактивная сцена">
         <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
@@ -45,7 +45,12 @@
           <p class="error" id="error" role="alert" hidden></p>
         </div>
         <div class="scene-stack">
-          <canvas id="matrix-scene" class="scene-canvas" style="height: 350px" role="img" aria-label="Преобразования СЛАУ"></canvas>
+          <div class="scene-canvas editable-system">
+            <table aria-label="Расширенная матрица СЛАУ">
+              <thead><tr><th scope="col">x</th><th scope="col">y</th><th scope="col">b</th></tr></thead>
+              <tbody id="system-matrix"></tbody>
+            </table>
+          </div>
           <p id="step" class="scene-caption" aria-live="polite"></p>
         </div>
         <dl id="metrics" class="metrics"></dl>
@@ -53,7 +58,7 @@
       </section>
     </div>
     <div class="texts">
-      <section class="text-block"><h2>Теория</h2><p>Обратимые операции над строками сохраняют множество решений. Прибавление строки отменяется вычитанием, а умножение на k ≠ 0 — делением на k. Метод Гаусса последовательно исключает переменные.</p></section>
+      <section class="text-block"><h2>Теория</h2><p>Обратимые операции над строками сохраняют множество решений. Прибавление строки отменяется вычитанием, а умножение на k ≠ 0 — делением на k. Метод Гаусса последовательно исключает переменные.</p><p>Если в строке слева получились нули, а справа осталось ненулевое число, система несовместна. Если уравнения совместны, но независимых уравнений меньше двух, решений бесконечно много.</p></section>
       <div class="texts__side">
         <section class="text-block text-block--it"><h2>Где это применяется в IT</h2><p>Исключение переменных используется в численных решателях, например при расчёте инженерных моделей.</p></section>
         <section class="text-block code-card" data-code="/code/systems.py"><div class="code-card__head"><h2>Код на Python</h2><button type="button" class="button">Копировать</button></div><pre class="code-card__body"><code>Загружаю пример…</code></pre></section>
