@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекция вектора — ИнтВиз</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/modules/projection.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__inner">
+    <a href="/" class="brand"><img src="/favicon.svg" alt="">ИнтВиз</a>
+    <nav class="nav" aria-label="Модули">
+      <a href="/linear">Линейные преобразования</a>
+      <a href="/gradient">Градиентный спуск</a>
+      <a href="/convolution">Свёртка</a>
+      <a href="/limits">Пределы</a>
+      <a href="/matrix-composition">Композиция матриц</a>
+      <a href="/projection" aria-current="page">Проекция вектора</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <article class="module">
+    <p class="module__eyebrow">Линейная алгебра</p>
+    <h1 class="module__title">Проекция вектора</h1>
+    <p class="module__subtitle">Меняйте длину и угол вектора и наблюдайте его составляющие вдоль горизонтальной оси и поперёк неё.</p>
+    <div class="workspace">
+      <section class="scene" aria-label="Интерактивная сцена">
+        <canvas id="visualization" class="scene-canvas" style="height: 380px" role="img" aria-label="Проекция вектора"></canvas>
+        <dl id="metrics" class="metrics" aria-live="polite"></dl>
+      </section>
+      <aside class="panel" aria-label="Параметры">
+        <div class="field"><label for="angle" class="slider-label"><span>Угол к оси</span><output></output></label><input id="angle" class="slider" type="range" min="0" max="180" value="45"></div>
+<div class="field"><label for="length" class="slider-label"><span>Длина вектора</span><output></output></label><input id="length" class="slider" type="range" min="0.5" max="3" step="0.1" value="2.5"></div>
+      </aside>
+    </div>
+    <div class="texts">
+      <section class="text-block"><h2>Теория</h2><p>При угле θ и длине L проекция на горизонтальную ось равна L cos θ, а поперечная составляющая равна L sin θ. При тупом угле проекция отрицательна.</p></section>
+      <section class="text-block"><h2>Где это применяется в IT</h2><p>В игровых движках проекция скорости на направление движения показывает, какая часть скорости направлена вдоль него.</p></section>
+    </div>
+    <nav class="module-pager" aria-label="Каталог"><a href="/">Все модули</a></nav>
+  </article>
+</main>
+</body>
+</html>
