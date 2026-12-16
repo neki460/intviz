@@ -38,27 +38,39 @@
         <div class="panel scene-editor" role="group" aria-label="Редактор сцены">
           <button id="next" type="button" class="button button--primary">Следующий шаг Гаусса</button>
           <div class="field"><label for="operation">Операция со строками</label><select class="select" id="operation"><option value="swap">Поменять строки местами</option><option value="scale">Умножить строку на k</option><option value="add">Прибавить k · другую строку</option></select></div>
-          <div class="field"><label for="row">Строка, которую меняем</label><select class="select" id="row"><option value="0">Первая</option><option value="1">Вторая</option></select></div>
+          <div class="field"><label for="row">Строка, которую меняем</label><select class="select" id="row"></select></div>
+          <div class="field"><label for="other-row">Вторая строка</label><select class="select" id="other-row"></select></div>
           <div class="field"><label for="factor">Коэффициент k</label><input id="factor" class="input" type="number" step="any" value="-2"></div>
           <button type="button" class="button" id="apply">Применить</button>
           <button type="button" class="button" id="reset">Сбросить</button>
           <p class="error" id="error" role="alert" hidden></p>
         </div>
-        <div class="scene-stack">
-          <div class="scene-canvas editable-system">
-            <table aria-label="Расширенная матрица СЛАУ">
-              <thead><tr><th scope="col">x</th><th scope="col">y</th><th scope="col">b</th></tr></thead>
-              <tbody id="system-matrix"></tbody>
-            </table>
+        <div class="system-workbench">
+          <div class="scene-stack">
+            <div class="scene-canvas editable-system">
+              <table aria-label="Расширенная матрица СЛАУ">
+                <thead><tr id="system-head"></tr></thead>
+                <tbody id="system-matrix"></tbody>
+              </table>
+            </div>
+            <p id="step" class="scene-caption" aria-live="polite"></p>
           </div>
-          <p id="step" class="scene-caption" aria-live="polite"></p>
+          <form id="equations-form" class="scene-step">
+            <div class="field">
+              <label for="equations">Свои уравнения</label>
+              <textarea id="equations" class="input" rows="6" maxlength="720" spellcheck="false" aria-describedby="equations-hint"></textarea>
+              <p id="equations-hint" class="hint">До шести уравнений, по одному на строке. Например: 2x + y = 5. Используйте x, y, z, u, v, w или x1–x6.</p>
+            </div>
+            <button type="submit" class="button button--primary">Загрузить систему</button>
+            <p id="equations-error" class="error" role="alert" hidden></p>
+          </form>
         </div>
         <dl id="metrics" class="metrics"></dl>
 
       </section>
     </div>
     <div class="texts">
-      <section class="text-block"><h2>Теория</h2><p>Обратимые операции над строками сохраняют множество решений. Прибавление строки отменяется вычитанием, а умножение на k ≠ 0 — делением на k. Метод Гаусса последовательно исключает переменные.</p><p>Если в строке слева получились нули, а справа осталось ненулевое число, система несовместна. Если уравнения совместны, но независимых уравнений меньше двух, решений бесконечно много.</p></section>
+      <section class="text-block"><h2>Теория</h2><p>Обратимые операции над строками сохраняют множество решений. Прибавление строки отменяется вычитанием, а умножение на k ≠ 0 — делением на k. Метод Гаусса последовательно исключает переменные.</p><p>Если в строке слева получились нули, а справа осталось ненулевое число, система несовместна. Если уравнения совместны, но независимых уравнений меньше количества неизвестных, решений бесконечно много.</p></section>
       <div class="texts__side">
         <section class="text-block text-block--it"><h2>Где это применяется в IT</h2><p>Исключение переменных используется в численных решателях, например при расчёте инженерных моделей.</p></section>
         <section class="text-block code-card" data-code="/code/systems.py"><div class="code-card__head"><h2>Код на Python</h2><button type="button" class="button">Копировать</button></div><pre class="code-card__body"><code>Загружаю пример…</code></pre></section>

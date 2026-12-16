@@ -1196,3 +1196,40 @@ select {
   border: 2px solid var(--warm);
   background: var(--surface);
 }
+
+.system-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.system-workbench .editable-system {
+  min-width: 0;
+  padding-inline: 5px;
+}
+
+.system-workbench .editable-system table {
+  width: min(100%, 610px);
+  border-spacing: 4px;
+}
+
+.system-workbench .editable-system input {
+  padding-inline: 2px;
+}
+
+#equations-form {
+  margin-top: 0;
+}
+
+#equations {
+  width: 100%;
+  resize: vertical;
+  font-family: monospace;
+}
+
+@media (max-width: 760px) {
+  .system-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
