@@ -1046,6 +1046,13 @@ select {
   background: var(--soft);
 }
 
+.gradient-actions > .button {
+  flex: 1 1 auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
 .scene-editor > *,
 .product-main,
 .product-explanation {
